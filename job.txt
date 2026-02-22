@@ -1,0 +1,6 @@
+We are looking for a Python developer with experience in:
+- Python
+- Machine Learning
+- NLP
+- AWS
+- SQL

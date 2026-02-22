@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Resume Screening System</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f6f8;
+text-align:center;
+padding:50px;
+}
+textarea{
+width:400px;
+height:150px;
+}
+button{
+padding:10px 20px;
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+}
+#result{
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<h1>AI Resume Screening System</h1>
+
+<textarea id="job" placeholder="Enter job description"></textarea>
+<br><br>
+
+<button onclick="rank()">Rank Candidates</button>
+
+<div id="result"></div>
+
+<script>
+async function rank(){
+let jd = document.getElementById("job").value;
+
+let response = await fetch("http://127.0.0.1:8000/rank",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+job_description:jd
+})
+});
+
+let data = await response.json();
+
+document.getElementById("result").innerHTML =
+JSON.stringify(data,null,2);
+}
+</script>
+
+</body>
+</html>
